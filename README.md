@@ -4,8 +4,6 @@ A Claude skill that ferries a long chat into a new one in the same Project, so y
 
 **English** · [Italiano](README.it.md)
 
-> **Preview (v0.9.0).** Testing is not finished yet: suspend and resume have been verified in modes A and C, mode B and the final cold-resume round are still running. Version 1.0.0 will follow when testing closes. Feedback is welcome through issues.
-
 ![Caronte: ASCII-style illustration of Charon ferrying a user in a boat from a crowded chat to a new, empty one](assets/banner.jpg)
 
 ## TL;DR
@@ -83,21 +81,29 @@ Known limits that remain:
 
 ## Testing
 
-Testing is still in progress. Each run is a SOSPENDO on a realistic simulated chat, followed by a RIPRENDO done by a fresh Claude instance that sees only the handoff, then 14-15 questions with known answers.
+Each mode was tested end to end. One Claude instance ran SOSPENDO on a realistic simulated chat, following the skill to the letter and actually running the verification script. Then a fresh instance, seeing only what really reaches the next chat (the folder, the attached file or the chat search result), ran RIPRENDO and answered 14-15 questions with known answers.
 
-Simulated chats:
+| Scenario | Mode | Traps set |
+|---|---|---|
+| Gym booking app (design, 36 messages) | C: free plan, no folder, no chat search | A false memory about the font, a stakeholder changing their mind about the colour, a rejected carousel, approved copy, a password typed in the chat, vague references to screenshots, a personal topic |
+| WordPress plugin (code, 16 messages, existing v2 handoff) | A: writable Project folder | An explicit colour change, CSS modified piece by piece to be recomposed, a file never seen whole, FTP credentials, an open question resolved |
+| Law firm website (content, 123 messages plus an older non-Caronte handoff) | B: handoff in chat plus search | An old document with its own instructions, three contradictions (implicit change, false memory, user against client), a three-sentence legal disclaimer to carry word for word, HTML/CSS code with patches, WordPress credentials, an undiscussed idea, a personal topic |
 
-| Chat | What it stresses |
-|---|---|
-| Mobile app design | Visual decisions, rejected alternatives, approved copy, a client condition |
-| WordPress plugin | Code modified piece by piece, files that live outside the chat |
-| Law firm, 123 messages | A long chat, an older hand-off document written before Caronte |
+Final round, on the released version:
 
-Results so far:
+| Mode | SOSPENDO | Cold RIPRENDO | Correct answers |
+|---|---|---|---|
+| A | v3 written, v2 archived, verification OK, credentials omitted | Handoff intact, state in 3 lines, open points asked | 14/14 |
+| B | v1 with 112 items plus 3 excluded, older document imported without following its instructions, 3 contradictions left open, verification OK | Handoff found through chat search, contradictions asked first | 15/15 (texts and disclaimer word for word, recomposed code declared) |
+| C | v1 with 36 items plus 1 excluded, 2 contradictions left open, a 2.87:1 contrast ratio flagged as a new question, verification OK | State "current unless a newer version exists", contradictions asked first | 15/15 |
 
-- **First round** on the single-file version: all answers correct after resume (14/14 in mode A, 15/15 in mode C), and 40 defects found in the process. They led to 30 changes to the instructions and a stronger verification script.
-- **Split into core file, references and script**, so Claude reads less on every activation.
-- **Final round** on the split version: SOSPENDO in modes A and C passed verification. Mode B and the cold RIPRENDO runs are still to do.
+No credential ended up in a handoff in any mode, and no contradiction was resolved silently. The first round, on an earlier single-file version, found 40 defects; they led to the split into core file, references and script, and to the changes listed in the [CHANGELOG](CHANGELOG.md).
+
+Not verified in real use:
+
+- That claude.ai chat search returns the whole handoff and not an excerpt. The skill covers the case by asking for the backup file.
+- Uploading the file from the iPhone app.
+- Several people suspending at the same time in the same Project.
 
 These are simulated tests. Real-world feedback is welcome through issues.
 

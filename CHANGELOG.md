@@ -2,6 +2,22 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [SemVer](https://semver.org/).
 
+## [1.0.0] · 2026-11-30
+
+First stable release, after the final testing round: correct answers after cold resume A 14/14, B 15/15, C 15/15, verification OK in all three modes.
+
+### Changed
+- Verification script: checks header fields, same version in header and end marker, "derives from" consistent with the previous version. Recognises more credential patterns and never prints lines containing credentials. New `--chat` option flags colours, sizes, contrast ratios, links, file names and quotes from the chat missing in the handoff; new `--codice` option compares recomposed code with the sandbox file. Separate counts of live, archived and excluded items.
+- SOSPENDO: one numbered question with at most 7 points by priority (contradictions, new questions, steps to confirm). New contradiction type: a stakeholder changing position, with the "waiting for" option. Classification rules for noise, duplicates and credentials placeholders. New observations brought as questions, never fixed silently. Fixed order of the delivery message; long handoffs split in parts in mode B. States for the Project instructions line: not yet, proposed, added, refused.
+- RIPRENDO: declares source and version read, runs the script when possible, checks the chain in mode A too when search is available, ignores copies in `caronte_versioni/`, proceeds without search with state "current unless a newer version exists". Already imported non-Caronte documents are ignored.
+- Formal or informal register kept as in the chat.
+- Examples regenerated for all three modes.
+
+### Not verified in real use
+- Whether claude.ai chat search returns the whole handoff or an excerpt (covered: the skill asks for the backup file).
+- Uploading the file from the iPhone app.
+- Simultaneous suspends by several people in the same Project.
+
 ## [0.9.0] · 2026-11-30
 
 Preview release. Testing is still running: SOSPENDO verified in modes A and C, mode B and the final cold RIPRENDO round pending. 1.0.0 will follow when testing closes.

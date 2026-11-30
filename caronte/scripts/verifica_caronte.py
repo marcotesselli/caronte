@@ -141,9 +141,13 @@ def main():
         for rx in CONCRETI:
             for m in rx.finditer(chat):
                 x = m.group(1) if rx.groups else m.group(0)
-                if not SEGRETI.search(chat[max(0, m.start() - 40):m.end()]):
+                ini = chat.rfind("\n", 0, m.start()) + 1
+                fine = chat.find("\n", m.end()); fine = len(chat) if fine < 0 else fine
+                riga = chat[ini:fine]
+                if not (SEGRETI.search(riga) or SEGRETI_DUBBI.search(riga) or ACCESSI.search(riga)):
                     trovati.append(x)
-        trovati += [x for x in citazioni_dritte(chat) if not SEGRETI.search(x) and not ACCESSI.search(x)]
+        trovati += [x for riga in chat.splitlines() if not (SEGRETI.search(riga) or ACCESSI.search(riga))
+                    for x in citazioni_dritte(riga)]
         for x in trovati:
             if norm(x) not in nt and x not in assenti and not ACCESSI.search(x):
                 assenti.append(x)

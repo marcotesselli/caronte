@@ -20,7 +20,7 @@ Il principio che regge tutto: **nella nuova chat nessuno ricorda niente**. Quell
 
 Le stesse intenzioni espresse a parole ("la chat è troppo lunga", "continuiamo in una nuova chat", "dove eravamo rimasti?") valgono come comando. Se la parola compare con un altro senso ("sospendo il cliente fino a lunedì"), chiedi conferma in una riga prima di partire.
 
-Parla sempre nella lingua dell'utente e senza gergo: "i file del Progetto", non "knowledge"; "la chat", non "il contesto".
+Parla sempre nella lingua e nel registro dell'utente (tu o Lei, come fa lui) e senza gergo: "i file del Progetto", non "knowledge"; "la chat", non "il contesto".
 
 ## 1. Capire cosa puoi fare
 
@@ -134,7 +134,7 @@ Raggruppa le voci per chiave e confrontale tra loro e con la versione precedente
 | Tipo | Esempio | Cosa fai |
 | --- | --- | --- |
 | Cambio implicito | Inter al messaggio 20, "come detto, Roboto" al 90 | Contraddizione: chiedi quale vale |
-| Falsa memoria | "come detto" riferito a qualcosa mai detto | Segnali che non c'è traccia della prima decisione |
+| Falsa memoria | "come detto" riferito a qualcosa mai detto, o a una decisione poi superata | Segnali che non c'è traccia della prima decisione, o che era stata superata e quando |
 | Utente contro stakeholder | il cliente vuole i colori brand, l'utente un tono neutro | Sempre all'utente, con chi ha detto cosa |
 | Stakeholder che cambia posizione | il cliente prima "l'arancio non si discute", poi "colori più neutri" | Contraddizione con tutte le posizioni, anche più di due, e chi le ha espresse; opzione "in attesa di <nome>" |
 | Raffinamento | "24px", poi "24px mobile, 32px desktop" | Non è un conflitto: ambito più stretto, vale il secondo |
@@ -187,7 +187,7 @@ Per chat lunghe (oltre la soglia gialla, sezione 5) o progetti critici, aggiungi
 Non mostrare lo storico intero. Mostra:
 
 - i conteggi delle voci estratte in questa chat ("22 voci nuove: 19 portate, 3 escluse") e il totale delle voci portate nello storico (esclusi a parte, come li stampa lo script), più cosa è stato escluso, per categoria;
-- in **una sola domanda** numerata tutto ciò che solo l'utente può chiudere: contraddizioni aperte (opzioni A, B, eventuali altre posizioni, "valgono entrambe in ambiti diversi", "in attesa di <nome>"), temi estranei, Q nuove, passi "fatto? da confermare" (massimo 7 punti; oltre, chiedi se continuare);
+- in **una sola domanda** numerata tutto ciò che solo l'utente può chiudere: contraddizioni aperte (opzioni A, B, eventuali altre posizioni, "valgono entrambe in ambiti diversi", "in attesa di <nome>"), temi estranei, Q nuove, passi "fatto? da confermare" (massimo 7 punti, in quest'ordine di priorità: contraddizioni, ciò che blocca i prossimi passi, il resto; ciò che resta fuori rimane nello storico come Q e lo dici in una riga);
 - la copertura, se è parziale;
 - l'esito della verifica in una riga ("Verifica: ESITO OK"), oppure il limite se non hai potuto eseguire lo script;
 - l'avviso sui dati sensibili, se serve (`references/regole_fedelta.md`).
@@ -223,7 +223,7 @@ L'ultima riga del messaggio è la conferma, senza ripetere il contenuto e senza 
 
 ## 4. RIPRENDO
 
-0. Valuta la modalità (sezione 1). Scrivi l'ancora (sezione 2) come prima riga della risposta, poi una riga che dice da dove leggi e quale versione: "Caronte attivo · storico v3 dalla cartella del Progetto" (serve anche al SOSPENDO, che ritrova qui "storico letto: v3"). Prima di riportare lo stato leggi `references/regole_fedelta.md` (significato delle etichette) e `references/modello_storico.md` (sezioni, intestazione, marcatore di fine).
+0. Valuta la modalità (sezione 1). Scrivi l'ancora (sezione 2) come prima riga della risposta, poi, dopo aver letto lo storico, una riga che dice da dove leggi e quale versione: "Caronte attivo · storico v3 dalla cartella del Progetto" (in B: "... ritrovato nella chat <titolo> del <data>"; in C: "... dal file allegato") (serve anche al SOSPENDO, che ritrova qui "storico letto: v3"). Prima di riportare lo stato leggi `references/regole_fedelta.md` (significato delle etichette) e `references/modello_storico.md` (sezioni, intestazione, marcatore di fine).
 1. **Trova lo storico**, scendendo per gradini e dicendo sempre da dove stai leggendo:
    1. file nella cartella del Progetto (modalità A) o tra i file del Progetto;
    2. file allegato o storico incollato in questo messaggio;
@@ -231,6 +231,7 @@ L'ultima riga del messaggio è la conferma, senza ripetere il contenuto e senza 
    4. nessuno storico ma ricevute o chat del Progetto trovabili: proponi una ricostruzione provvisoria `v0-ricostruita`, con ogni voce "da confermare" e la chat di provenienza, e procedi **solo se l'utente accetta**;
    5. nessuna fonte: dillo in una riga e chiedi se è un progetto nuovo o se c'è un file da caricare.
    Non ricostruire mai lo stato a memoria e non presentarlo come vigente.
+   Un documento di passaggio non Caronte che lo storico cita in "deriva da" è già stato importato: ignoralo. Se invece non è citato, trattalo come in 3.2.
 2. **Controlla l'integrità**: il marcatore di fine deve esserci e la sua versione deve coincidere con l'intestazione. Se puoi eseguire codice, lancia `scripts/verifica_caronte.py --file <storico>`. Se il marcatore manca, il file è troncato: dillo subito invece di ripartire su un file monco.
 3. **Controlla la catena**. In modalità A il file della cartella è di solito l'ultimo, ma se puoi cercare nelle chat controlla comunque le ricevute: una chat intermedia potrebbe aver sospeso in modalità B o C.
    - cerca nelle chat la ricevuta con la versione più alta;
@@ -240,8 +241,8 @@ L'ultima riga del messaggio è la conferma, senza ripetere il contenuto e senza 
 
    Se i guasti sono più d'uno (per esempio file troncato **e** ricevuta più recente), la priorità è sempre recuperare la versione intera più recente. Solo se l'utente non può, riparti dal meglio che hai: le sezioni perse per il troncamento diventano `[mancante]` e le ricostruisci con l'utente, senza inventarle. Quando l'utente deve scegliere, offri le strade come opzioni numerate in una sola domanda, con quella consigliata per prima, e non considerare vigente nessuno stato finché non ha scelto. Puoi mostrare un'anteprima breve di ciò che hai letto, purché dichiarata "anteprima, non vigente"; i passi 4-7 li completi dopo la scelta.
 4. **Riporta lo stato in 3 righe**: dove siamo, cosa è stato deciso di recente, qual è il prossimo passo.
-5. **Chiedi per prime le contraddizioni aperte**, poi le voci "da confermare" e i passi "fatto? da confermare", in una sola domanda numerata con le opzioni come nel riepilogo del SOSPENDO (3.8). Le voci `[stimato]` e `[ricomposto]` le presenti come tali; le credenziali omesse non le chiedi finché non servono. Se lo storico ha la sezione Membri o voci di più autori, chiedi una volta chi sta scrivendo.
-6. **Verifica a freddo**: tu non hai visto la chat vecchia, e questo ti rende il lettore migliore. Segnala ogni riferimento che non riesci a risolvere e ogni incoerenza interna dello storico: "questa card", sigle non definite, voci che si contraddicono, file citati e assenti, allegati da ricaricare indicati nella sezione (j) "File e allegati".
+5. **Chiedi per prime le contraddizioni aperte**, poi le domande aperte che solo l'utente può chiudere, le voci "da confermare", i passi "fatto? da confermare" e, se non puoi cercare nelle chat, "è questa l'ultima versione?", tutto in una sola domanda numerata con le opzioni come nel riepilogo del SOSPENDO (3.8). Le voci `[stimato]` e `[ricomposto]` le presenti come tali; le credenziali omesse non le chiedi finché non servono. Se lo storico ha la sezione Membri o voci di più autori, chiedi una volta chi sta scrivendo.
+6. **Verifica a freddo**: tu non hai visto la chat vecchia, e questo ti rende il lettore migliore. Segnala ogni riferimento che non riesci a risolvere e ogni incoerenza interna dello storico: "questa card", sigle non definite, voci che si contraddicono, file citati e assenti, allegati da ricaricare indicati nella sezione (j) "File e allegati". Le incoerenze che richiedono una scelta dell'utente entrano nella stessa domanda numerata del passo 5, non in un secondo elenco.
 7. Chiedi se ci sono correzioni, poi riparti con il monitoraggio attivo.
 
 ## 5. Monitoraggio

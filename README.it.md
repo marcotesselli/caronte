@@ -4,8 +4,6 @@ Una skill per Claude che traghetta una chat lunga in una nuova chat dello stesso
 
 [English](README.md) · **Italiano**
 
-> **Anteprima (v0.9.0).** Il collaudo non è ancora finito: sospensione e ripresa sono verificate nelle modalità A e C, mentre la modalità B e il giro finale di riprese a freddo sono in corso. La 1.0.0 arriverà a collaudo chiuso. I riscontri sono benvenuti tramite le issue.
-
 ![Caronte: illustrazione in stile ASCII di Caronte che traghetta un utente in barca da una chat affollata a una chat nuova e vuota](assets/banner.jpg)
 
 ## In breve
@@ -83,21 +81,29 @@ Limiti noti che restano:
 
 ## Collaudo
 
-Il collaudo è ancora in corso. Ogni prova è un SOSPENDO su una chat simulata realistica, seguito da un RIPRENDO fatto da un'istanza di Claude nuova che vede solo il file di passaggio, poi 14-15 domande con risposta nota.
+Ogni modalità è stata collaudata da capo a fondo. Un'istanza di Claude ha eseguito SOSPENDO su una chat simulata realistica, seguendo la skill alla lettera ed eseguendo davvero lo script di verifica. Poi un'istanza nuova, che vedeva solo ciò che arriva davvero alla chat successiva (la cartella, il file allegato o il risultato della ricerca nelle chat), ha eseguito RIPRENDO e risposto a 14-15 domande con risposta nota.
 
-Chat simulate:
+| Scenario | Modalità | Trappole |
+|---|---|---|
+| App prenotazioni palestra (design, 36 messaggi) | C: piano Free, nessuna cartella, nessuna ricerca | Falsa memoria sul font, stakeholder che cambia idea sul colore, carosello rifiutato, testi approvati, password scritta in chat, riferimenti vaghi a screenshot, un tema personale |
+| Plugin WordPress (codice, 16 messaggi, storico v2 esistente) | A: cartella del Progetto scrivibile | Cambio esplicito di colore, CSS modificato a pezzi da ricomporre, file mai visto intero, credenziali FTP, domanda aperta risolta |
+| Sito di uno studio legale (contenuti, 123 messaggi più un vecchio documento di passaggio non Caronte) | B: storico in chat più ricerca | Documento vecchio con istruzioni proprie, tre contraddizioni (cambio implicito, falsa memoria, utente contro cliente), disclaimer legale di tre frasi da portare alla lettera, codice HTML/CSS con patch, credenziali WordPress, un'idea mai discussa, un tema personale |
 
-| Chat | Cosa mette alla prova |
-|---|---|
-| Design di un'app mobile | Decisioni visive, alternative rifiutate, testi approvati, una condizione del cliente |
-| Plugin WordPress | Codice modificato a pezzi, file che vivono fuori dalla chat |
-| Studio legale, 123 messaggi | Una chat lunga, un vecchio documento di passaggio scritto prima di Caronte |
+Giro finale, sulla versione pubblicata:
 
-Risultati finora:
+| Modalità | SOSPENDO | RIPRENDO a freddo | Risposte corrette |
+|---|---|---|---|
+| A | v3 scritta, v2 archiviata, verifica OK, credenziali omesse | Storico integro, stato in 3 righe, punti aperti chiesti | 14/14 |
+| B | v1 con 112 voci più 3 escluse, documento vecchio importato senza seguirne le istruzioni, 3 contraddizioni lasciate aperte, verifica OK | Storico ritrovato con la ricerca, contraddizioni chieste per prime | 15/15 (testi e disclaimer alla lettera, codice ricomposto dichiarato) |
+| C | v1 con 36 voci più 1 esclusa, 2 contraddizioni lasciate aperte, contrasto 2.87:1 segnalato come domanda nuova, verifica OK | Stato "vigente salvo versione più recente", contraddizioni chieste per prime | 15/15 |
 
-- **Primo giro** sulla versione in file unico: tutte le risposte corrette dopo la ripresa (14/14 in modalità A, 15/15 in modalità C), con 40 difetti trovati lungo il percorso. Hanno portato a 30 modifiche alle istruzioni e a uno script di verifica più robusto.
-- **Divisione in file di base, references e script**, così Claude legge meno a ogni attivazione.
-- **Giro finale** sulla versione divisa: SOSPENDO in modalità A e C con verifica superata. Restano la modalità B e i RIPRENDO a freddo.
+In nessuna modalità una credenziale è finita nello storico, e nessuna contraddizione è stata risolta in silenzio. Il primo giro, su una versione precedente in file unico, ha trovato 40 difetti: hanno portato alla divisione in file di base, references e script, e alle modifiche elencate nel [CHANGELOG](CHANGELOG.md).
+
+Non verificato nell'uso reale:
+
+- Che la ricerca nelle chat di claude.ai restituisca lo storico intero e non un estratto. La skill prevede il caso: chiede il file di riserva.
+- Il caricamento del file dall'app per iPhone.
+- Più persone che sospendono contemporaneamente nello stesso Progetto.
 
 Sono test simulati. Il riscontro dall'uso reale è benvenuto tramite le issue.
 
