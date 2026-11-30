@@ -78,6 +78,7 @@ Known limits that remain:
 - **Kept independent.** The skill is meant to be shared, so it doesn't rely on anyone's personal instructions. The two commands became its modes.
 - **Designed around failures.** A stress test on ten use cases found seven high-risk ways a handoff breaks: version chains, invented reconstructions, compaction, contradictions, images and files, binding texts, resuming without a file. Each step of SOSPENDO exists to close one of them.
 - **Capability, not environment.** The mode is chosen by testing what Claude can do in that chat, and re-checked on every activation.
+- **Proven on real work first.** Before becoming a skill, the SOSPENDO/RIPRENDO routine with a handoff file as single source of truth was used on six real work projects since September 2026: client UI design, design-to-code handoff, accessibility audits of a website and a mobile app, presale design work.
 
 ## Testing
 

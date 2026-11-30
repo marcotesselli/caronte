@@ -78,6 +78,7 @@ Limiti noti che restano:
 - **Resa indipendente.** La skill è pensata per essere condivisa, quindi non si appoggia alle istruzioni personali di nessuno. I due comandi sono diventati le sue modalità.
 - **Progettata attorno ai guasti.** Uno stress test su dieci casi d'uso ha trovato sette modi ad alto rischio in cui un passaggio si rompe: catena delle versioni, ricostruzioni inventate, compattazione, contraddizioni, immagini e file, testi vincolanti, ripresa senza file. Ogni passo del SOSPENDO esiste per chiuderne uno.
 - **Capacità, non ambiente.** La modalità si sceglie provando cosa Claude riesce a fare in quella chat, e si ricontrolla a ogni attivazione.
+- **Collaudata prima sul lavoro vero.** Prima di diventare una skill, la routine SOSPENDO/RIPRENDO con un file di passaggio come unica fonte di verità è stata usata da settembre 2026 su sei progetti di lavoro reali: design UI per clienti, handoff dal design al codice, audit di accessibilità di un sito e di un'app mobile, progettazione per una fase di presale.
 
 ## Collaudo
 
