@@ -72,6 +72,19 @@ Known limits that remain:
 - Past-chat search requires a paid plan and must be enabled in settings.
 - Uploading files to a Project from the iPhone app is not documented and hasn't been tested.
 
+## On Claude Code
+
+Claude Code already has its own ways to keep the thread: `CLAUDE.md` read at every start, automatic memory (`MEMORY.md`), `--resume` to reopen a session, automatic context compaction. And the state of the work lives in the folder's files, which stay there when the session ends.
+
+What they don't give you is a disciplined handoff. Automatic memory saves what Claude thinks is useful, not what matters to you; compaction summarises without telling you what it dropped. Caronte adds what's missing:
+
+- rejections and constraints, not just decisions;
+- contradictions flagged instead of resolved on their own;
+- exact texts and code, with a provenance label;
+- a mechanical check of the file before closing.
+
+On Claude Code the skill runs in mode A: it writes the handoff directly into the project folder, with no downloads or uploads. A "new chat" is a new session started in the same folder.
+
 ## How it was built
 
 - **Started from a habit.** The author used two commands, SOSPENDO and RIPRENDO, defined in a few lines of his personal instructions. They became the skill's base behaviour.
@@ -133,6 +146,8 @@ For a single project, copy the folder into the repository's `.claude/skills/`. E
 2. When Claude writes "⏰ Good time to SOSPENDO", or when you decide, write `SOSPENDO`.
 3. Follow the one line (or three steps) it gives you.
 4. Open a new chat in the same Project and write `RIPRENDO`.
+
+On Claude Code, at step 4 start a new session in the same folder (or use `/clear`) and write `RIPRENDO`.
 
 The skill's instructions are written in Italian and the commands are Italian words, but it starts with English phrases too and always replies in your language.
 

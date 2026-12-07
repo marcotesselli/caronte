@@ -72,6 +72,19 @@ Limiti noti che restano:
 - La ricerca nelle chat richiede un piano a pagamento e va attivata nelle impostazioni.
 - Il caricamento di file in un Progetto dall'app per iPhone non è documentato e non è stato testato.
 
+## Su Claude Code
+
+Claude Code ha già strumenti suoi per non perdere il filo: `CLAUDE.md` letto a ogni avvio, la memoria automatica (`MEMORY.md`), `--resume` per riaprire una sessione, la compattazione automatica del contesto. E lo stato del lavoro vive nei file della cartella, che restano lì anche quando la sessione finisce.
+
+Quello che non ti danno è la disciplina del passaggio. La memoria automatica salva ciò che Claude ritiene utile, non ciò che conta per te; la compattazione riassume senza dirti cosa ha perso. Caronte aggiunge ciò che manca:
+
+- i rifiuti e i vincoli, non solo le decisioni;
+- le contraddizioni segnalate invece che risolte da sole;
+- testi e codice esatti, con etichetta di provenienza;
+- la verifica meccanica del file prima di chiudere.
+
+Su Claude Code la skill lavora in modalità A: scrive lo storico direttamente nella cartella del progetto, senza download né caricamenti. Una "nuova chat" è una nuova sessione avviata nella stessa cartella.
+
 ## Come è stata costruita
 
 - **Da un'abitudine.** L'autore usava due comandi, SOSPENDO e RIPRENDO, definiti in poche righe delle istruzioni personali. Sono diventati il comportamento di base della skill.
@@ -133,6 +146,8 @@ Per un solo progetto, copia la cartella in `.claude/skills/` del repository. Com
 2. Quando Claude scrive "⏰ Buon momento per SOSPENDO", o quando lo decidi tu, scrivi `SOSPENDO`.
 3. Segui la riga (o i tre passi) che ti dà.
 4. Apri una nuova chat nello stesso Progetto e scrivi `RIPRENDO`.
+
+Su Claude Code, al passo 4 avvia una nuova sessione nella stessa cartella (oppure usa `/clear`) e scrivi `RIPRENDO`.
 
 Le istruzioni della skill sono in italiano, ma la skill si attiva anche con frasi in inglese e risponde sempre nella tua lingua.
 

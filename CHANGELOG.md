@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [SemVer](https://semver.org/).
 
+## [1.0.1] · 2026-12-07
+
+Documentation only. The skill is unchanged.
+
+### Added
+- README (EN and IT): new "On Claude Code" section, explaining what Claude Code already covers (CLAUDE.md, automatic memory, `--resume`, compaction) and what Caronte adds on top.
+- README (EN and IT): Usage step for Claude Code (new session in the same folder, or `/clear`).
+
 ## [1.0.0] · 2026-11-30
 
 First stable release, after the final testing round: correct answers after cold resume A 14/14, B 15/15, C 15/15, verification OK in all three modes.
